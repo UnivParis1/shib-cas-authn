@@ -110,7 +110,10 @@ public class CasToShibTranslatorUsingConfMappingsAndCheckEidasLow implements Cas
     private String computeResponseACR(List<Principal> requestedPrincipals, String casResponseACR) {
         if (requestedPrincipals == null || requestedPrincipals.isEmpty()) {
             if (casResponseACR != null) {                
-                logger.debug("ignoring casResponseACR ({}) since no requestedAuthnContext", casResponseACR);            
+                var possible_ACRs = ACR_mappings.get(casResponseACR);
+                var response_ACR = possible_ACRs.iterator().next();
+                logger.info("Choosing response ACR {} since this reverse mapping of CAS ACR {} but no requestedAuthnContext", response_ACR, casResponseACR);
+                return response_ACR;
             } else {
                 logger.debug("no requestedContext and no casResponseACR");                
             }
